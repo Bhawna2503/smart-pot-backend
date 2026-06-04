@@ -5,22 +5,30 @@ const sensorSchema = new mongoose.Schema({
     type: Number,
     required: true,
   },
-
   humidity: {
     type: Number,
     required: true,
   },
-
   soilMoisture: {
     type: Number,
     required: true,
   },
-
   motorStatus: {
     type: String,
     default: "OFF",
   },
-
+  waterLevel: {
+    type: Number,
+    default: null,
+    min: 0,
+    max: 100,
+  },
+  batteryLevel: {
+    type: Number,
+    default: null,
+    min: 0,
+    max: 100,
+  },
   createdAt: {
     type: Date,
     default: Date.now,
